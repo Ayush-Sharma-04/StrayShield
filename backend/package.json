@@ -1,0 +1,18 @@
+{
+  "name": "strayshield-backend",
+  "version": "1.3.0",
+  "description": "StrayShield Winter Stray Relief & Resource Dispatch Engine (AWS Lambda nodejs22.x ESM)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/client-sns": "^3.700.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "@aws-sdk/util-dynamodb": "^3.700.0"
+  }
+}
+

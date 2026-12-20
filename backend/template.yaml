@@ -1,0 +1,323 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: StrayShield — Winter Stray Relief & Resource Dispatch Engine (nodejs22.x ESM)
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 15
+    MemorySize: 256
+    Environment:
+      Variables:
+        TICKETS_TABLE: !Ref RescueTicketsTable
+        SHELTERS_TABLE: !Ref SheltersAndStockTable
+        BUNDLES_TABLE: !Ref DispatchBundlesTable
+        PHOTOS_BUCKET: !Ref IncidentPhotosBucket
+        ALERTS_TOPIC_ARN: !Ref DispatchAlertsTopic
+
+Resources:
+  IncidentPhotosBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [PUT, GET]
+            AllowedOrigins: ['*']
+            MaxAge: 3000
+
+  DispatchAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: StrayShieldDispatchAlerts
+
+  RescueTicketsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: RescueTickets
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ticketId
+          AttributeType: S
+        - AttributeName: geohash5
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+        - AttributeName: assignedVolunteerId
+          AttributeType: S
+        - AttributeName: updatedAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ticketId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: GeohashIndex
+          KeySchema:
+            - AttributeName: geohash5
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: VolunteerIndex
+          KeySchema:
+            - AttributeName: assignedVolunteerId
+              KeyType: HASH
+            - AttributeName: updatedAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  SheltersAndStockTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: SheltersAndStock
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: shelterId
+          AttributeType: S
+        - AttributeName: recordType
+          AttributeType: S
+        - AttributeName: itemType
+          AttributeType: S
+        - AttributeName: urgencyScore
+          AttributeType: N
+      KeySchema:
+        - AttributeName: shelterId
+          KeyType: HASH
+        - AttributeName: recordType
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: UrgencyIndex
+          KeySchema:
+            - AttributeName: itemType
+              KeyType: HASH
+            - AttributeName: urgencyScore
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  DispatchBundlesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: DispatchBundles
+      BillingMode: PAY_PER_REQUEST
+      TimeToLiveSpecification:
+        AttributeName: ttlExpireAt
+        Enabled: true
+      AttributeDefinitions:
+        - AttributeName: bundleId
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bundleId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: StatusItemIndex
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  StrayShieldUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: StrayShieldUsers
+      AutoVerifiedAttributes: [email]
+      UsernameAttributes: [email]
+      Schema:
+        - Name: role
+          AttributeDataType: String
+          Mutable: true
+        - Name: vetLicenseId
+          AttributeDataType: String
+          Mutable: true
+      LambdaConfig:
+        PreSignUp: !GetAtt CognitoPreSignUpFunction.Arn
+
+  StrayShieldUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: StrayShieldWebClient
+      UserPoolId: !Ref StrayShieldUserPool
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  StrayShieldHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowHeaders: [Content-Type, Authorization]
+        AllowMethods: [GET, POST, PATCH, OPTIONS]
+      Auth:
+        Authorizers:
+          CognitoJwtAuthorizer:
+            IdentitySource: '$request.header.Authorization'
+            JwtConfiguration:
+              issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${StrayShieldUserPool}'
+              audience:
+                - !Ref StrayShieldUserPoolClient
+
+  CognitoPreSignUpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: functions/cognitoTriggers.handler
+
+  TicketServiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: functions/ticketService.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref RescueTicketsTable
+        - S3CrudPolicy:
+            BucketName: !Ref IncidentPhotosBucket
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt DispatchAlertsTopic.TopicName
+      Events:
+        PresignUpload:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /uploads/presign
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+        CreateTicket:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /tickets
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+        ListTickets:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /tickets
+            Method: GET
+        ClaimTicket:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /tickets/{id}/claim
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+        UpdateTicketStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /tickets/{id}/status
+            Method: PATCH
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+
+  DispatchServiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: functions/dispatchService.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersAndStockTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DispatchBundlesTable
+      Events:
+        RecommendAlloc:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /allocations/recommend
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+        CommitAlloc:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /allocations/commit
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+        ClaimBundle:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /bundles/{id}/claim
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+        DetourResponse:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /bundles/{id}/detour-response
+            Method: POST
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+
+  ShelterServiceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: functions/shelterService.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersAndStockTable
+      Events:
+        ListInventory:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /shelters/inventory
+            Method: GET
+        UpdateStock:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StrayShieldHttpApi
+            Path: /shelters/{id}/stock
+            Method: PATCH
+            Auth:
+              Authorizer: CognitoJwtAuthorizer
+
+  StreamProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: functions/streamProcessor.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DispatchBundlesTable
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt DispatchAlertsTopic.TopicName
+      Events:
+        ShelterStockStream:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt SheltersAndStockTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 10
+            MaximumRetryAttempts: 3
+
+Outputs:
+  HttpApiUrl:
+    Value: !Sub 'https://${StrayShieldHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  UserPoolId:
+    Value: !Ref StrayShieldUserPool
+  UserPoolClientId:
+    Value: !Ref StrayShieldUserPoolClient
+

@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrayShield — Create Account (/signup)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#C45127',
+            'success': '#2E6B4E',
+            'on-success': '#FBF9F5',
+            'warning': '#9E6312',
+            'on-warning': '#FBF9F5',
+            'error': '#BA1A1A',
+            'on-error': '#FBF9F5',
+            'light-primary': '#A33910',
+            'light-on-primary': '#FBF9F5',
+            'light-primary-container': '#C45127',
+            'light-on-primary-container': '#FDFCFB',
+            'light-secondary': '#5C534C',
+            'light-on-secondary': '#FBF9F5',
+            'light-secondary-container': '#E7E1D7',
+            'light-on-secondary-container': '#1E1A17',
+            'light-background': '#F6F2EC',
+            'light-on-background': '#1E1A17',
+            'light-surface': '#F6F2EC',
+            'light-surface-container-lowest': '#FBF9F5',
+            'light-surface-container-low': '#EFEAE2',
+            'light-surface-container': '#E7E1D7',
+            'light-surface-container-high': '#DED7CC',
+            'light-on-surface': '#1E1A17',
+            'light-on-surface-variant': '#5C534C',
+            'light-outline': '#8C8178',
+            'light-outline-variant': '#D6CEC4',
+            'light-inverse-surface': '#27221F',
+            'light-inverse-on-surface': '#F2ECE4',
+            'dark-primary': '#E86B3F',
+            'dark-on-primary': '#1E1410',
+            'dark-primary-container': '#A33910',
+            'dark-on-primary-container': '#F2ECE4',
+            'dark-secondary': '#B8AFA6',
+            'dark-on-secondary': '#171412',
+            'dark-secondary-container': '#27221F',
+            'dark-on-secondary-container': '#F2ECE4',
+            'dark-background': '#171412',
+            'dark-on-background': '#F2ECE4',
+            'dark-surface': '#171412',
+            'dark-surface-container-lowest': '#120F0E',
+            'dark-surface-container-low': '#1F1B18',
+            'dark-surface-container': '#27221F',
+            'dark-surface-container-high': '#312B27',
+            'dark-on-surface': '#F2ECE4',
+            'dark-on-surface-variant': '#B8AFA6',
+            'dark-outline': '#7E746B',
+            'dark-outline-variant': '#36302B',
+            'dark-inverse-surface': '#F2ECE4',
+            'dark-inverse-on-surface': '#1E1A17',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Serif"', 'serif'],
+            'headline': ['"Instrument Serif"', 'serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['54px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '400' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Auth Header (No App Nav) -->
+    <header class="pt-5 px-4 sm:px-6">
+      <div class="max-w-[1232px] mx-auto flex items-center justify-between gap-4">
+        <a href="../strayshield-overview-sculpted/StrayShieldOverviewSculpted.html" class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">StrayShield</span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+          </button>
+          <a href="../strayshield-overview-sculpted/StrayShieldOverviewSculpted.html" class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Overview</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Single Signup Card -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+      <div class="w-full max-w-[500px] p-6 sm:p-8 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_8px_0_rgba(30,26,23,0.06)] flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="self-start px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">COGNITO USER POOL · RBAC</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-1" data-design-text-token="headline-lg">Create your account</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Select your Cognito group. Verified veterinarians require a valid license ID checked by Pre-Sign-Up Lambda.</p>
+        </div>
+
+        <form id="signup-form" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Select role group</span>
+            <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Account role group">
+              <button type="button" data-role="CITIZEN" aria-checked="true" class="signup-role-btn px-3 py-2.5 rounded-xl bg-light-primary/10 dark:bg-dark-primary/15 border border-light-primary dark:border-dark-primary text-left cursor-pointer">
+                <span class="block font-mono text-label-sm text-light-primary dark:text-dark-primary">CITIZEN</span>
+                <span class="block font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Report &amp; donate</span>
+              </button>
+              <button type="button" data-role="VOLUNTEER" aria-checked="false" class="signup-role-btn px-3 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-left cursor-pointer">
+                <span class="block font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">VOLUNTEER</span>
+                <span class="block font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Claim &amp; deliver</span>
+              </button>
+              <button type="button" data-role="VET" aria-checked="false" class="signup-role-btn px-3 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-left cursor-pointer">
+                <span class="block font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">VERIFIED VET</span>
+                <span class="block font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Medical triage</span>
+              </button>
+              <button type="button" data-role="SHELTER" aria-checked="false" class="signup-role-btn px-3 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-left cursor-pointer">
+                <span class="block font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">SHELTER</span>
+                <span class="block font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Stock &amp; deficits</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Full name</span>
+            <input id="signup-name" type="text" required placeholder="Dr. Maya Lin" class="w-full px-3.5 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Email address</span>
+            <input id="signup-email" type="email" required placeholder="maya.lin@strayshield.org" class="w-full px-3.5 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </label>
+
+          <!-- Conditional Vet License ID (Pre-Sign-Up Lambda) -->
+          <div id="vet-license-wrap" hidden class="p-3.5 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-primary/40 dark:border-dark-primary/40 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="vet-license-input" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Veterinary License ID</label>
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">REQUIRED FOR VET</span>
+            </div>
+            <input id="vet-license-input" type="text" placeholder="VET-CA-88421" class="w-full px-3.5 py-2 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Validated by cognitoTriggers.js before activation.</span>
+          </div>
+
+          <!-- Conditional Shelter Hub Code -->
+          <div id="shelter-code-wrap" hidden class="p-3.5 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1.5">
+            <label for="shelter-code-input" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Verified Shelter Hub ID</label>
+            <input id="shelter-code-input" type="text" placeholder="SH-104 (Hearthstone Haven)" class="w-full px-3.5 py-2 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="signup-password" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Password</label>
+            <div class="relative">
+              <input id="signup-password" type="password" required placeholder="Min. 12 characters" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              <button id="toggle-pw-btn" type="button" aria-label="Show or hide password" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface inline-flex items-center justify-center cursor-pointer">
+                <span id="pw-eye-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full mt-2 px-5 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container font-label text-label-lg shadow-[0_2px_4px_0_rgba(30,26,23,0.16)] active:translate-y-px cursor-pointer inline-flex items-center justify-center gap-2">
+            <span data-design-text-token="label-lg">Create StrayShield Account</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
+          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Already registered?</span>
+          <a href="../strayshield-login/StrayShieldLogin.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-lg">Sign in →</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="max-w-[1232px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STRAYSHIELD · COGNITO IDENTITY</span>
+      <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PRE-SIGN-UP LAMBDA · RBAC GROUPS</span>
+    </footer>
+  </div>
+
+  <div id="action-toast" hidden role="status" class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface border border-light-outline dark:border-dark-outline shadow-[0_2px_6px_0_rgba(30,26,23,0.2)]">
+    <span id="toast-message" class="font-mono text-label-sm"></span>
+  </div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        if (isDark) { htmlEl.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { htmlEl.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+        try { localStorage.setItem('strayshield-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('strayshield-theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeBtn.addEventListener('click', function () { applyTheme(!htmlEl.classList.contains('dark')); });
+
+      var pwInput = document.getElementById('signup-password');
+      var pwEye = document.getElementById('pw-eye-icon');
+      document.getElementById('toggle-pw-btn').addEventListener('click', function () {
+        var isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        pwEye.textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+
+      var selectedRole = 'CITIZEN';
+      var vetWrap = document.getElementById('vet-license-wrap');
+      var vetInput = document.getElementById('vet-license-input');
+      var shelterWrap = document.getElementById('shelter-code-wrap');
+
+      document.querySelectorAll('.signup-role-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedRole = btn.getAttribute('data-role');
+          document.querySelectorAll('.signup-role-btn').forEach(function (b) {
+            var on = b === btn;
+            b.setAttribute('aria-checked', String(on));
+            b.classList.toggle('bg-light-primary/10', on);
+            b.classList.toggle('dark:bg-dark-primary/15', on);
+            b.classList.toggle('border-light-primary', on);
+            b.classList.toggle('dark:border-dark-primary', on);
+            b.classList.toggle('bg-light-surface-container-low', !on);
+            b.classList.toggle('dark:bg-dark-surface-container', !on);
+            b.classList.toggle('border-light-outline-variant', !on);
+            b.classList.toggle('dark:border-dark-outline-variant', !on);
+          });
+          vetWrap.hidden = (selectedRole !== 'VET');
+          vetInput.required = (selectedRole === 'VET');
+          shelterWrap.hidden = (selectedRole !== 'SHELTER');
+        });
+      });
+
+      var toastEl = document.getElementById('action-toast');
+      var toastMsg = document.getElementById('toast-message');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3000);
+      }
+
+      document.getElementById('signup-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var extra = selectedRole === 'VET' ? ' · License verified' : '';
+        showToast('Cognito account created (' + selectedRole + ')' + extra);
+      });
+    })();
+  </script>
+
+
+</body></html>

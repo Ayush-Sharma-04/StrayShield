@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrayShield — Role Workspaces &amp; Consoles</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#C45127',
+            'success': '#2E6B4E',
+            'on-success': '#FBF9F5',
+            'warning': '#9E6312',
+            'on-warning': '#FBF9F5',
+            'error': '#BA1A1A',
+            'on-error': '#FBF9F5',
+            'light-primary': '#A33910',
+            'light-on-primary': '#FBF9F5',
+            'light-primary-container': '#C45127',
+            'light-on-primary-container': '#FDFCFB',
+            'light-secondary': '#5C534C',
+            'light-on-secondary': '#FBF9F5',
+            'light-secondary-container': '#E7E1D7',
+            'light-on-secondary-container': '#1E1A17',
+            'light-background': '#F6F2EC',
+            'light-on-background': '#1E1A17',
+            'light-surface': '#F6F2EC',
+            'light-surface-container-lowest': '#FBF9F5',
+            'light-surface-container-low': '#EFEAE2',
+            'light-surface-container': '#E7E1D7',
+            'light-surface-container-high': '#DED7CC',
+            'light-on-surface': '#1E1A17',
+            'light-on-surface-variant': '#5C534C',
+            'light-outline': '#8C8178',
+            'light-outline-variant': '#D6CEC4',
+            'light-inverse-surface': '#27221F',
+            'light-inverse-on-surface': '#F2ECE4',
+            'dark-primary': '#E86B3F',
+            'dark-on-primary': '#1E1410',
+            'dark-primary-container': '#A33910',
+            'dark-on-primary-container': '#F2ECE4',
+            'dark-secondary': '#B8AFA6',
+            'dark-on-secondary': '#171412',
+            'dark-secondary-container': '#27221F',
+            'dark-on-secondary-container': '#F2ECE4',
+            'dark-background': '#171412',
+            'dark-on-background': '#F2ECE4',
+            'dark-surface': '#171412',
+            'dark-surface-container-lowest': '#120F0E',
+            'dark-surface-container-low': '#1F1B18',
+            'dark-surface-container': '#27221F',
+            'dark-surface-container-high': '#312B27',
+            'dark-on-surface': '#F2ECE4',
+            'dark-on-surface-variant': '#B8AFA6',
+            'dark-outline': '#7E746B',
+            'dark-outline-variant': '#36302B',
+            'dark-inverse-surface': '#F2ECE4',
+            'dark-inverse-on-surface': '#1E1A17',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Serif"', 'serif'],
+            'headline': ['"Instrument Serif"', 'serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['54px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '400' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    canvas { display: block; outline: none; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Floating Capsule Header (Verbatim Shell) -->
+    <header class="sticky top-0 z-30 pt-4 px-3 sm:px-6">
+      <div class="max-w-[1232px] mx-auto px-2.5 sm:px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.06)] flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2 sm:gap-3 pl-1 sm:pl-2 min-w-0">
+          <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="headline-md">StrayShield</span>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container">
+          <a href="../strayshield-overview-sculpted/StrayShieldOverviewSculpted.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Overview</a>
+          <a href="../strayshield-rescue-loop/StrayShieldRescueLoop.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Rescue Loop</a>
+          <a href="../strayshield-dispatch-ledger/StrayShieldDispatchLedger.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Dispatch Ledger</a>
+          <a href="../strayshield-donate/StrayShieldDonate.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Donate</a>
+          <a href="../strayshield-workspaces/StrayShieldWorkspaces.html" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-lg text-light-on-surface dark:text-dark-on-surface shadow-[0_1px_2px_0_rgba(30,26,23,0.05)] whitespace-nowrap" data-design-text-token="label-lg">Workspaces</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high cursor-pointer">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+          </button>
+          <a href="../strayshield-login/StrayShieldLogin.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-lg whitespace-nowrap transition-colors" data-design-text-token="label-lg">Sign In</a>
+          <a id="report-cta-btn" href="../strayshield-report/StrayShieldReport.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container shadow-[0_1px_2px_0_rgba(30,26,23,0.18)] active:translate-y-px cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add_location_alt</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Report<span class="hidden sm:inline"> Stray</span></span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-nav-drawer" hidden class="md:hidden max-w-[1232px] mx-auto mt-2 p-2 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_4px_12px_0_rgba(30,26,23,0.1)] flex flex-wrap items-center gap-1.5">
+        <a href="../strayshield-overview-sculpted/StrayShieldOverviewSculpted.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Overview</a>
+        <a href="../strayshield-rescue-loop/StrayShieldRescueLoop.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Rescue Loop</a>
+        <a href="../strayshield-dispatch-ledger/StrayShieldDispatchLedger.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Dispatch Ledger</a>
+        <a href="../strayshield-donate/StrayShieldDonate.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Donate</a>
+        <a href="../strayshield-workspaces/StrayShieldWorkspaces.html" class="px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Workspaces</a>
+        <a href="../strayshield-login/StrayShieldLogin.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">Sign In</a>
+      </div>
+    </header>
+
+    <main id="workspaces" class="flex-1 max-w-[1280px] w-full mx-auto px-6 py-8 flex flex-col gap-10">
+
+      <!-- Top Bento: Role Switcher + Interactive 3D Role Emblem -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Role Switcher -->
+        <div class="lg:col-span-5 p-8 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.05)] flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">COGNITO RBAC GROUPS</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">4 SCOPED CONSOLES</span>
+            </div>
+
+            <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+              Four roles, one winter grid.
+            </h1>
+
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Switch Cognito role groups to inspect each workspace&#39;s 3D emblem, scoped permissions, and live operational tools.
+            </p>
+          </div>
+
+          <!-- Interactive 4-Role Selector -->
+          <div class="flex flex-col gap-2" role="tablist" aria-label="Role workspaces">
+            <button type="button" data-role="citizen" role="tab" aria-selected="false" class="role-tab-btn w-full text-left p-3.5 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer transition-colors bg-transparent border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">volunteer_activism</span>
+                </span>
+                <div>
+                  <span class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Citizen &amp; Donor</span>
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/report · /donate</span>
+                </div>
+              </div>
+              <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary shrink-0">[1]</span>
+            </button>
+
+            <button type="button" data-role="volunteer" role="tab" aria-selected="false" class="role-tab-btn w-full text-left p-3.5 rounded-2xl border hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container flex items-center justify-between gap-3 cursor-pointer transition-colors bg-transparent border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">explore</span>
+                </span>
+                <div>
+                  <span class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Field Volunteer</span>
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/responder</span>
+                </div>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">[2]</span>
+            </button>
+
+            <button type="button" data-role="vet" role="tab" aria-selected="false" class="role-tab-btn w-full text-left p-3.5 rounded-2xl border hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container flex items-center justify-between gap-3 cursor-pointer transition-colors bg-transparent border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">medical_services</span>
+                </span>
+                <div>
+                  <span class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verified Vet</span>
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/responder?vet=true</span>
+                </div>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">[3]</span>
+            </button>
+
+            <button type="button" data-role="shelter" role="tab" aria-selected="true" class="role-tab-btn w-full text-left p-3.5 rounded-2xl border hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container flex items-center justify-between gap-3 cursor-pointer transition-colors bg-light-surface-container-low dark:bg-dark-surface-container border-light-primary dark:border-dark-primary">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">home_work</span>
+                </span>
+                <div>
+                  <span class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Shelter Coordinator</span>
+                  <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/shelter</span>
+                </div>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">[4]</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Role Emblem Stage -->
+        <div class="lg:col-span-7 p-5 rounded-3xl bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.05)] flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-2">
+              <span id="role-badge" class="px-3 py-1 rounded-full bg-light-primary/10 dark:bg-dark-primary/15 border border-light-primary/25 dark:border-dark-primary/25 font-mono text-label-sm text-light-primary dark:text-dark-primary">GROUP: SHELTER</span>
+              
+            </div>
+            
+          </div>
+
+          <div class="relative w-full flex-1 min-h-[400px] rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div id="three-role-stage" class="absolute inset-0 cursor-grab active:cursor-grabbing" role="img" aria-label="Interactive 3D role emblem"></div>
+            <div class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DRAG TO ORBIT · SCROLL ZOOM</span>
+            </div>
+            <div class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+              <span id="role-emblem-label" class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">EMBLEM: HEARTH LEDGER</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <span id="role-auth-note" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">JWT GROUP: SHELTER · INVENTORY STREAMS</span>
+            <div class="flex items-center gap-1.5">
+              <button id="toggle-spin-btn" type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Pause</button>
+              <button id="reset-camera-btn" type="button" class="px-3 py-1.5 rounded-full bg-transparent font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Role Console Preview -->
+      <section class="p-6 sm:p-8 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.05)]">
+        <!-- 1. Citizen & Donor Panel -->
+        <div id="panel-citizen" class="role-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" hidden>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">CITIZEN &amp; DONOR WORKSPACE</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Log cold-weather alerts &amp; pledge winter stock</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Submit fuzzed stray reports with direct S3 presigned photos or pledge kibble and blankets to shelters within 15 km.</p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4">
+              <div>
+                <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">POST /TICKETS</span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Report Stray Ticket</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Severity tag + S3 photo upload with automatic geohash5 masking.</p>
+              </div>
+              <a href="../strayshield-report/StrayShieldReport.html" class="self-start px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer inline-block">Open /report</a>
+            </div>
+            <div class="p-5 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-4">
+              <div>
+                <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">POST /DISPATCH/ALLOCATE</span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Smart Allocation Split</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Preview priority-weighted splits before committing an ACID bundle.</p>
+              </div>
+              <a href="../strayshield-donate/StrayShieldDonate.html" class="self-start px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer inline-block">Open /donate</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Field Volunteer Panel -->
+        <div id="panel-volunteer" class="role-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" hidden>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">FIELD VOLUNTEER CONSOLE</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Active 30m lease &amp; detour alerts</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Claim open bundles and respond to non-destructive mid-route detour proposals triggered by DynamoDB Streams.</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="p-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-success">ACTIVE LEASE · 18:42 REMAINING</span>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">BD-204 · 60 kg Dry Kibble + 12 Jute Coats → Hearthstone Haven</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-success text-on-success font-mono text-label-sm">IN_TRANSIT</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-warning flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-warning">REDIRECT_PROPOSED · SNS DETOUR</span>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Bayview Rescue Loft escalated to CRITICAL. Reroute 30 kg kibble (+1.2 km)?</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="ws-action-btn px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer" data-msg="Detour accepted · DispatchBundle updated.">Accept Detour</button>
+                <button type="button" class="ws-action-btn px-3.5 py-1.5 rounded-full bg-transparent border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer" data-msg="Original route preserved.">Keep Route</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Verified Vet Panel -->
+        <div id="panel-vet" class="role-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" hidden>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-error">VERIFIED VET TRIAGE</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Proximity medical emergency queue</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cognito Pre-Sign-Up validated <span class="font-mono">vetLicenseId: VET-CA-88412</span>. Filter critical injuries by radius.</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="p-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-error">TK-4092 · INJURY_CRITICAL · 1.8 KM</span>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Injured shepherd near North Pier freight yard</p>
+              </div>
+              <button type="button" class="ws-action-btn px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer" data-msg="Vet triage claim locked · Exact pin unmasked.">Triage &amp; Claim</button>
+            </div>
+            <div class="p-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-error">TK-4088 · INJURY_CRITICAL · 3.4 KM</span>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Frostbitten paw reported at Elmwood Underpass</p>
+              </div>
+              <button type="button" class="ws-action-btn px-4 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer" data-msg="Vet triage claim locked · Exact pin unmasked.">Triage &amp; Claim</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Shelter Coordinator Panel -->
+        <div id="panel-shelter" class="role-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary">SHELTER STOCK CONSOLE</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Hearthstone Haven · Winter ledger</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Update itemized deficits in <span class="font-mono">SheltersAndStock</span> or escalate urgency to trigger Stream detours.</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="p-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-error">ITEM#BLANKET · CRITICAL</span>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Thermal Blankets · Deficit: <span id="blanket-qty" class="font-mono tabular-nums">18</span> units</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="dec-blanket-btn" type="button" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-lg cursor-pointer">-</button>
+                <button id="inc-blanket-btn" type="button" class="w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-lg cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-warning">ITEM#KIBBLE_KG · HIGH</span>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mt-0.5">Dry Kibble · Deficit: 120 kg</p>
+              </div>
+              <button type="button" class="ws-action-btn px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer" data-msg="Urgency escalated to CRITICAL · Streams notified.">Escalate CRITICAL</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Verbatim Shell) -->
+    <footer class="max-w-[1280px] w-full mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STRAYSHIELD · SCULPTED ORGANIC EDITION</span>
+      <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">[1-4] Role · [T] Theme · [R] Report · [D] Donate</span>
+    </footer>
+  </div>
+
+  <div id="action-toast" hidden role="status" class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface border border-light-outline dark:border-dark-outline shadow-[0_2px_6px_0_rgba(30,26,23,0.2)]">
+    <span id="toast-message" class="font-mono text-label-sm"></span>
+  </div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        if (isDark) { htmlEl.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { htmlEl.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+        try { localStorage.setItem('strayshield-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('strayshield-theme') === 'dark') applyTheme(true); } catch (e) {}
+
+      var toastEl = document.getElementById('action-toast');
+      var toastMsg = document.getElementById('toast-message');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+      }
+
+      document.getElementById('report-cta-btn').addEventListener('click', function () {
+        showToast('Route /report · S3 presigned upload ready.');
+      });
+      document.querySelectorAll('.ws-action-btn').forEach(function (b) {
+        b.addEventListener('click', function () { showToast(b.getAttribute('data-msg')); });
+      });
+
+      // Shelter stepper
+      var blanketQty = 18;
+      document.getElementById('inc-blanket-btn').addEventListener('click', function () {
+        blanketQty++;
+        document.getElementById('blanket-qty').textContent = String(blanketQty);
+      });
+      document.getElementById('dec-blanket-btn').addEventListener('click', function () {
+        blanketQty = Math.max(0, blanketQty - 1);
+        document.getElementById('blanket-qty').textContent = String(blanketQty);
+      });
+
+      // Role Switcher
+      var ROLES = {
+        citizen:   { idx: 0, badge: 'GROUP: CITIZEN',   route: '/report · /donate',     emblem: 'EMBLEM: SUPPLY PARCEL',   auth: 'JWT GROUP: CITIZEN · S3 PRESIGN + DONATE' },
+        volunteer: { idx: 1, badge: 'GROUP: VOLUNTEER', route: '/responder',            emblem: 'EMBLEM: COMPASS BEACON',  auth: 'JWT GROUP: VOLUNTEER · 30M ATOMIC LEASE' },
+        vet:       { idx: 2, badge: 'GROUP: VET',       route: '/responder?vet=true',   emblem: 'EMBLEM: TRIAGE SHIELD',   auth: 'JWT GROUP: VET · LICENSE VET-CA-88412' },
+        shelter:   { idx: 3, badge: 'GROUP: SHELTER',   route: '/shelter',              emblem: 'EMBLEM: HEARTH LEDGER',   auth: 'JWT GROUP: SHELTER · INVENTORY STREAMS' }
+      };
+      var activeRole = 'citizen';
+      var roleMeshes = {};
+
+      function setRole(roleKey) {
+        if (!ROLES[roleKey]) return;
+        activeRole = roleKey;
+        var r = ROLES[roleKey];
+        document.getElementById('role-badge').textContent = r.badge;
+        var roleRoutePill = document.getElementById('role-route-pill');
+        if (roleRoutePill) roleRoutePill.textContent = r.route;
+        document.getElementById('role-emblem-label').textContent = r.emblem;
+        document.getElementById('role-auth-note').textContent = r.auth;
+
+        document.querySelectorAll('.role-tab-btn').forEach(function (btn) {
+          var on = (btn.getAttribute('data-role') === roleKey);
+          btn.setAttribute('aria-selected', String(on));
+          btn.classList.toggle('bg-light-surface-container-low', on);
+          btn.classList.toggle('dark:bg-dark-surface-container', on);
+          btn.classList.toggle('border-light-primary', on);
+          btn.classList.toggle('dark:border-dark-primary', on);
+          btn.classList.toggle('bg-transparent', !on);
+          btn.classList.toggle('border-light-outline-variant', !on);
+          btn.classList.toggle('dark:border-dark-outline-variant', !on);
+          var iconWrap = btn.querySelector('span');
+          if (iconWrap) {
+            iconWrap.classList.toggle('bg-light-primary', on);
+            iconWrap.classList.toggle('dark:bg-dark-primary', on);
+            iconWrap.classList.toggle('text-light-on-primary', on);
+            iconWrap.classList.toggle('dark:text-dark-on-primary', on);
+            iconWrap.classList.toggle('bg-light-surface-container', !on);
+            iconWrap.classList.toggle('dark:bg-dark-surface-container-high', !on);
+            iconWrap.classList.toggle('text-light-on-surface', !on);
+            iconWrap.classList.toggle('dark:text-dark-on-surface', !on);
+          }
+        });
+
+        document.querySelectorAll('.role-panel').forEach(function (p) {
+          p.hidden = (p.id !== 'panel-' + roleKey);
+        });
+
+        Object.keys(roleMeshes).forEach(function (k) {
+          if (roleMeshes[k]) roleMeshes[k].visible = (k === roleKey);
+        });
+      }
+
+      document.querySelectorAll('.role-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setRole(btn.getAttribute('data-role')); });
+      });
+
+      // Interactive 3D Role Emblem Stage (Three.js r128)
+      var container = document.getElementById('three-role-stage');
+      var readout = document.getElementById('orbit-readout');
+      var spinBtn = document.getElementById('toggle-spin-btn');
+      var isSpinning = true;
+      var targetRotY = 0.48, targetRotX = 0.28, currentRotY = 0.48, currentRotX = 0.28;
+      var defaultZoom = (container && container.clientWidth && container.clientWidth < 460) ? 7.2 : 5.4;
+      var targetZoom = defaultZoom, currentZoom = defaultZoom;
+      var scene, camera, renderer, rootGroup, warmMat, stoneMat, ringMat;
+
+      function update3DTheme() {
+        if (!stoneMat || !ringMat) return;
+        var isDark = htmlEl.classList.contains('dark');
+        stoneMat.color.setHex(isDark ? 0x312B27 : 0xEFEAE2);
+        ringMat.color.setHex(isDark ? 0x7E746B : 0x8C8178);
+      }
+      themeBtn.addEventListener('click', function () {
+        applyTheme(!htmlEl.classList.contains('dark'));
+        update3DTheme();
+      });
+
+      if (typeof THREE !== 'undefined' && container) {
+        try {
+          scene = new THREE.Scene();
+          var w = container.clientWidth || 620;
+          var h = container.clientHeight || 400;
+          camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+          camera.position.set(0, 0, currentZoom);
+          camera.lookAt(0, 0, 0);
+
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h);
+          container.appendChild(renderer.domElement);
+
+          scene.add(new THREE.AmbientLight(0xFAF7F3, 0.8));
+          var key = new THREE.DirectionalLight(0xFFE6D5, 1.15);
+          key.position.set(4, 5, 6);
+          scene.add(key);
+          var rim = new THREE.DirectionalLight(0xC45127, 0.65);
+          rim.position.set(-4, -2, 3);
+          scene.add(rim);
+
+          rootGroup = new THREE.Group();
+          scene.add(rootGroup);
+
+          warmMat = new THREE.MeshStandardMaterial({ color: 0xC45127, roughness: 0.36, metalness: 0.18, emissive: 0x390C00, emissiveIntensity: 0.22 });
+          stoneMat = new THREE.MeshStandardMaterial({ color: 0xEFEAE2, roughness: 0.5, metalness: 0.1 });
+          ringMat = new THREE.MeshStandardMaterial({ color: 0x8C8178, roughness: 0.45, metalness: 0.4 });
+
+          var halo = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.035, 16, 84), ringMat);
+          rootGroup.add(halo);
+
+          // 1. Citizen: Supply Parcel
+          var gCitizen = new THREE.Group();
+          gCitizen.add(new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.15, 1.15), stoneMat));
+          gCitizen.add(new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.22, 1.22), warmMat));
+          gCitizen.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.22, 1.22), warmMat));
+          rootGroup.add(gCitizen);
+          roleMeshes.citizen = gCitizen;
+
+          // 2. Volunteer: Compass Beacon
+          var gVol = new THREE.Group();
+          var needleTop = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.05, 16), warmMat);
+          needleTop.position.y = 0.52;
+          var needleBot = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.05, 16), stoneMat);
+          needleBot.position.y = -0.52;
+          needleBot.rotation.z = Math.PI;
+          gVol.add(needleTop);
+          gVol.add(needleBot);
+          gVol.visible = false;
+          rootGroup.add(gVol);
+          roleMeshes.volunteer = gVol;
+
+          // 3. Verified Vet: Triage Cross
+          var gVet = new THREE.Group();
+          gVet.add(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, 0.42), warmMat));
+          gVet.add(new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.5, 0.42), warmMat));
+          gVet.visible = false;
+          rootGroup.add(gVet);
+          roleMeshes.vet = gVet;
+
+          // 4. Shelter: Hearth Roof & Base
+          var gShelter = new THREE.Group();
+          var base = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 1.0), stoneMat);
+          base.position.y = -0.3;
+          var roof = new THREE.Mesh(new THREE.ConeGeometry(1.05, 0.85, 4), warmMat);
+          roof.position.y = 0.52;
+          roof.rotation.y = Math.PI / 4;
+          gShelter.add(base);
+          gShelter.add(roof);
+          gShelter.visible = false;
+          rootGroup.add(gShelter);
+          roleMeshes.shelter = gShelter;
+
+          var isDragging = false, prevX = 0, prevY = 0;
+          container.addEventListener('pointerdown', function (e) { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+          window.addEventListener('pointerup', function () { isDragging = false; });
+          window.addEventListener('pointermove', function (e) {
+            if (!isDragging) return;
+            targetRotY += (e.clientX - prevX) * 0.008;
+            targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX + (e.clientY - prevY) * 0.008));
+            prevX = e.clientX; prevY = e.clientY;
+          });
+          container.addEventListener('wheel', function (e) {
+            e.preventDefault();
+            targetZoom = Math.max(3.6, Math.min(8.0, targetZoom + e.deltaY * 0.004));
+          }, { passive: false });
+
+          spinBtn.addEventListener('click', function () {
+            isSpinning = !isSpinning;
+            spinBtn.textContent = isSpinning ? 'Pause' : 'Rotate';
+          });
+          document.getElementById('reset-camera-btn').addEventListener('click', function () {
+            targetRotY = 0.48; targetRotX = 0.28;
+            targetZoom = (container && container.clientWidth && container.clientWidth < 460) ? 7.2 : 5.4;
+          });
+
+          function resizeStage() {
+            var nw = container.clientWidth || 620;
+            var nh = container.clientHeight || 400;
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(resizeStage).observe(container);
+          } else {
+            window.addEventListener('resize', resizeStage);
+          }
+
+          function animate() {
+            requestAnimationFrame(animate);
+            if (isSpinning && !isDragging) targetRotY += 0.0045;
+            currentRotY += (targetRotY - currentRotY) * 0.08;
+            currentRotX += (targetRotX - currentRotX) * 0.08;
+            currentZoom += (targetZoom - currentZoom) * 0.1;
+
+            rootGroup.rotation.y = currentRotY;
+            rootGroup.rotation.x = currentRotX;
+            camera.position.set(0, 0, currentZoom);
+            camera.lookAt(0, 0, 0);
+
+            if (readout) {
+              var degY = Math.round(((currentRotY * 180 / Math.PI) % 360 + 360) % 360);
+              var degX = Math.round(currentRotX * 180 / Math.PI);
+              readout.textContent = 'θ ' + String(degY).padStart(3, '0') + '° · φ ' + (degX >= 0 ? '' : '-') + String(Math.abs(degX)).padStart(3, '0') + '°';
+            }
+            renderer.render(scene, camera);
+          }
+          animate();
+          update3DTheme();
+        } catch (err) {}
+      }
+
+      window.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === '1') setRole('citizen');
+        else if (e.key === '2') setRole('volunteer');
+        else if (e.key === '3') setRole('vet');
+        else if (e.key === '4') setRole('shelter');
+        else if (e.key === 't' || e.key === 'T') { applyTheme(!htmlEl.classList.contains('dark')); update3DTheme(); }
+        else if (e.key === 'r' || e.key === 'R') showToast('Route /report · S3 presigned upload ready.');
+        else if (e.key === 'd' || e.key === 'D') showToast('Route /donate · Weighted Allocation Engine ready.');
+      });
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileMenuBtn && mobileNavDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileNavDrawer.hasAttribute('hidden');
+          if (isHidden) mobileNavDrawer.removeAttribute('hidden');
+          else mobileNavDrawer.setAttribute('hidden', '');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

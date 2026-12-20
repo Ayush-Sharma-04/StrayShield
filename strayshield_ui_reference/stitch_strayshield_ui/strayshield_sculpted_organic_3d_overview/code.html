@@ -1,0 +1,783 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrayShield — Sculpted Organic 3D Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#C45127',
+            'success': '#2E6B4E',
+            'on-success': '#FBF9F5',
+            'warning': '#9E6312',
+            'on-warning': '#FBF9F5',
+            'error': '#BA1A1A',
+            'on-error': '#FBF9F5',
+            'light-primary': '#A33910',
+            'light-on-primary': '#FBF9F5',
+            'light-primary-container': '#C45127',
+            'light-on-primary-container': '#FDFCFB',
+            'light-secondary': '#5C534C',
+            'light-on-secondary': '#FBF9F5',
+            'light-secondary-container': '#E7E1D7',
+            'light-on-secondary-container': '#1E1A17',
+            'light-background': '#F6F2EC',
+            'light-on-background': '#1E1A17',
+            'light-surface': '#F6F2EC',
+            'light-surface-container-lowest': '#FBF9F5',
+            'light-surface-container-low': '#EFEAE2',
+            'light-surface-container': '#E7E1D7',
+            'light-surface-container-high': '#DED7CC',
+            'light-on-surface': '#1E1A17',
+            'light-on-surface-variant': '#5C534C',
+            'light-outline': '#8C8178',
+            'light-outline-variant': '#D6CEC4',
+            'light-inverse-surface': '#27221F',
+            'light-inverse-on-surface': '#F2ECE4',
+            'dark-primary': '#E86B3F',
+            'dark-on-primary': '#1E1410',
+            'dark-primary-container': '#A33910',
+            'dark-on-primary-container': '#F2ECE4',
+            'dark-secondary': '#B8AFA6',
+            'dark-on-secondary': '#171412',
+            'dark-secondary-container': '#27221F',
+            'dark-on-secondary-container': '#F2ECE4',
+            'dark-background': '#171412',
+            'dark-on-background': '#F2ECE4',
+            'dark-surface': '#171412',
+            'dark-surface-container-lowest': '#120F0E',
+            'dark-surface-container-low': '#1F1B18',
+            'dark-surface-container': '#27221F',
+            'dark-surface-container-high': '#312B27',
+            'dark-on-surface': '#F2ECE4',
+            'dark-on-surface-variant': '#B8AFA6',
+            'dark-outline': '#7E746B',
+            'dark-outline-variant': '#36302B',
+            'dark-inverse-surface': '#F2ECE4',
+            'dark-inverse-on-surface': '#1E1A17',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Serif"', 'serif'],
+            'headline': ['"Instrument Serif"', 'serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['54px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '400' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    canvas { display: block; outline: none; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Floating Capsule Header -->
+    <header class="sticky top-0 z-30 pt-4 px-3 sm:px-6">
+      <div class="max-w-[1232px] mx-auto px-2.5 sm:px-4 py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.06)] flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2 sm:gap-3 pl-1 sm:pl-2 min-w-0">
+          <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="headline-md">StrayShield</span>
+          
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container">
+          <a href="../strayshield-overview-sculpted/StrayShieldOverviewSculpted.html" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-label text-label-lg text-light-on-surface dark:text-dark-on-surface shadow-[0_1px_2px_0_rgba(30,26,23,0.05)] whitespace-nowrap" data-design-text-token="label-lg">Overview</a>
+          <a href="../strayshield-rescue-loop/StrayShieldRescueLoop.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Rescue Loop</a>
+          <a href="../strayshield-dispatch-ledger/StrayShieldDispatchLedger.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Dispatch Ledger</a>
+          <a href="../strayshield-donate/StrayShieldDonate.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Donate</a>
+          <a href="../strayshield-workspaces/StrayShieldWorkspaces.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors whitespace-nowrap" data-design-text-token="label-lg">Workspaces</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high cursor-pointer">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]">light_mode</span>
+          </button>
+          <a href="../strayshield-login/StrayShieldLogin.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-lg whitespace-nowrap transition-colors" data-design-text-token="label-lg">Sign In</a>
+          <a id="report-cta-btn" href="../strayshield-report/StrayShieldReport.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container shadow-[0_1px_2px_0_rgba(30,26,23,0.18)] active:translate-y-px cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add_location_alt</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Report<span class="hidden sm:inline"> Stray</span></span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-nav-drawer" hidden class="md:hidden max-w-[1232px] mx-auto mt-2 p-2 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_4px_12px_0_rgba(30,26,23,0.1)] flex flex-wrap items-center gap-1.5">
+        <a href="../strayshield-overview-sculpted/StrayShieldOverviewSculpted.html" class="px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Overview</a>
+        <a href="../strayshield-rescue-loop/StrayShieldRescueLoop.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Rescue Loop</a>
+        <a href="../strayshield-dispatch-ledger/StrayShieldDispatchLedger.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Dispatch Ledger</a>
+        <a href="../strayshield-donate/StrayShieldDonate.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Donate</a>
+        <a href="../strayshield-workspaces/StrayShieldWorkspaces.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Workspaces</a>
+        <a href="../strayshield-login/StrayShieldLogin.html" class="px-3.5 py-1.5 rounded-full font-label text-label-lg text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">Sign In</a>
+      </div>
+    </header>
+
+    <main id="overview" class="flex-1 max-w-[1280px] w-full mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Sculpted Organic Bento Hero -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Organic Editorial Container -->
+        <div class="lg:col-span-6 p-8 lg:p-10 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.05)] flex flex-col justify-between gap-8">
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">WINTER RELIEF · -4°C</span>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">GEOHASH 9Q8YY</span>
+            </div>
+
+            <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+              Warmth in winter, coordinated in real time.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              StrayShield connects community donors, field volunteers, shelters, and verified veterinarians with atomic claim leases, weighted supply routing, and server-side location privacy.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a id="pledge-cta-btn" href="../strayshield-donate/StrayShieldDonate.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container shadow-[0_2px_4px_0_rgba(30,26,23,0.16)] active:translate-y-px cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Pledge Supplies</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <button id="scroll-ledger-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high active:translate-y-px cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Live Dispatch</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Soft Capsule Telemetry Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="p-3 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container">
+              <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">INCIDENTS</span>
+              <span class="block font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container">
+              <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">KIBBLE</span>
+              <span class="block font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">284 kg</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container">
+              <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">GEAR</span>
+              <span class="block font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">42</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container">
+              <span class="block font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">LEASE</span>
+              <span class="block font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">30m</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Sculpted Emblem Stage (Paw <-> Winter Stag Switcher) -->
+        <div class="lg:col-span-6 p-5 rounded-3xl bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-[0_2px_6px_0_rgba(30,26,23,0.05)] flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-1.5 p-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="3D animal model selector">
+              <button data-model="paw" type="button" class="model-switch-btn px-3 py-1 rounded-full font-label text-label-lg cursor-pointer bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary" aria-pressed="true">Hearth Paw</button>
+              <button data-model="stag" type="button" class="model-switch-btn px-3 py-1 rounded-full dark:text-dark-on-surface-variant font-label text-label-lg cursor-pointer bg-transparent text-light-on-surface-variant" aria-pressed="false">Winter Stag</button>
+            </div>
+            
+          </div>
+
+          <div class="relative w-full flex-1 min-h-[380px] rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+            <div id="three-stage-sculpted" class="absolute inset-0 cursor-grab active:cursor-grabbing" role="img" aria-label="Interactive 3D animal symbol with orbital geohash ring"></div>
+            <div class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DRAG TO ORBIT · SCROLL ZOOM</span>
+            </div>
+            <div class="pointer-events-none absolute bottom-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span id="mode-indicator-label" class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">RELIEF PULSE</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-1.5">
+              
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="toggle-spin-btn" type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Pause</button>
+              <button id="reset-camera-btn" type="button" class="px-3 py-1.5 rounded-full bg-transparent font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sculpted 4-Step Rescue Loop -->
+      <section id="rescue-loop" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Four-step rescue &amp; supply loop</h2>
+          <span class="px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SCORE = 0.50·U + 0.35·D − 0.15·DIST</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-label-sm text-light-primary dark:text-dark-primary">01 · REPORT</span>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Log stray ticket</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">S3 presigned photos and severity tags fuzzed into geohash5 zones.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-label-sm text-light-primary dark:text-dark-primary">02 · ALLOCATE</span>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Weighted split</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Donor pledges greedily split across shelters within 15 km.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-label-sm text-light-primary dark:text-dark-primary">03 · CLAIM</span>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Atomic lock</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">30-minute conditional lease unlocks exact street coordinates.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-label-sm text-light-primary dark:text-dark-primary">04 · HANDOFF</span>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1">Detour &amp; resolve</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">DynamoDB Streams propose non-destructive mid-route detours.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rounded Dispatch Ledger -->
+      <section id="dispatch-ledger" class="p-6 lg:p-8 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Live neighborhood dispatch</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Public masked feed from GET /tickets and GET /shelters/inventory.</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container" role="tablist">
+            <button data-filter="all" role="tab" aria-selected="false" type="button" class="filter-tab px-4 py-1.5 rounded-full font-label text-label-lg cursor-pointer shadow-[0_1px_2px_0_rgba(30,26,23,0.06)] bg-transparent text-light-on-surface-variant">All (6)</button>
+            <button data-filter="vet" role="tab" aria-selected="false" type="button" class="filter-tab px-4 py-1.5 rounded-full dark:text-dark-on-surface-variant font-label text-label-lg cursor-pointer bg-transparent text-light-on-surface-variant">Vet Triage (2)</button>
+            <button data-filter="shelter" role="tab" aria-selected="true" type="button" class="filter-tab px-4 py-1.5 rounded-full dark:text-dark-on-surface-variant font-label text-label-lg cursor-pointer bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">Shelter Deficits (3)</button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto rounded-2xl border border-light-outline-variant dark:border-dark-outline-variant">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                <th scope="col" class="py-3 px-4 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">ID / Zone</th>
+                <th scope="col" class="py-3 px-4 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Summary</th>
+                <th scope="col" class="py-3 px-4 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</th>
+                <th scope="col" class="py-3 px-4 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Privacy / Radius</th>
+                <th scope="col" class="py-3 px-4 font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr data-row-type="ticket vet" class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors" hidden>
+                <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums whitespace-nowrap">TK-4092 · 9q8yy</td>
+                <td class="py-3.5 px-4 font-body text-body-md">Injured shepherd near North Pier freight yard</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm">INJURY_CRITICAL · VET</span></td>
+                <td class="py-3.5 px-4 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">37.781, -122.412 (±250m)</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" class="row-action-btn px-3.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary font-label text-label-lg cursor-pointer" data-ticket="TK-4092">Claim Lease</button></td>
+              </tr>
+              <tr data-row-type="ticket" class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors" hidden>
+                <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums whitespace-nowrap">TK-4091 · 9q8yz</td>
+                <td class="py-3.5 px-4 font-body text-body-md">Two shivering pups behind Cedar Market</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-mono text-label-sm">COLD_EXPOSURE</span></td>
+                <td class="py-3.5 px-4 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">37.794, -122.403 (±300m)</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" class="row-action-btn px-3.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary font-label text-label-lg cursor-pointer" data-ticket="TK-4091">Claim Lease</button></td>
+              </tr>
+              <tr data-row-type="shelter" class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums whitespace-nowrap">SH-104 · 9q8yy</td>
+                <td class="py-3.5 px-4 font-body text-body-md">Hearthstone Haven · 18 Thermal Blankets needed</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm">CRITICAL · SCORE 0.91</span></td>
+                <td class="py-3.5 px-4 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">2.4 km · Verified Hub</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" class="row-action-btn px-3.5 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer" data-ticket="SH-104">Allocate</button></td>
+              </tr>
+              <tr data-row-type="ticket vet" class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors" hidden>
+                <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums whitespace-nowrap">TK-4088 · 9q8yx</td>
+                <td class="py-3.5 px-4 font-body text-body-md">Frostbitten paw reported at Elmwood Underpass</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error text-on-error font-mono text-label-sm">INJURY_CRITICAL · VET</span></td>
+                <td class="py-3.5 px-4 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">37.768, -122.429 (±220m)</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" class="row-action-btn px-3.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary font-label text-label-lg cursor-pointer" data-ticket="TK-4088">Claim Lease</button></td>
+              </tr>
+              <tr data-row-type="shelter" class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums whitespace-nowrap">SH-109 · 9q8yz</td>
+                <td class="py-3.5 px-4 font-body text-body-md">Bayview Rescue Loft · 120 kg Dry Kibble needed</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-mono text-label-sm">HIGH · SCORE 0.74</span></td>
+                <td class="py-3.5 px-4 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">4.8 km · Verified Hub</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" class="row-action-btn px-3.5 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg cursor-pointer" data-ticket="SH-109">Allocate</button></td>
+              </tr>
+              <tr data-row-type="shelter" class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+                <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums whitespace-nowrap">SH-112 · 9q8yv</td>
+                <td class="py-3.5 px-4 font-body text-body-md">Pinehurst Clinic · Sealed First-Aid Kits fulfilled</td>
+                <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success text-on-success font-mono text-label-sm">RESOLVED</span></td>
+                <td class="py-3.5 px-4 font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">6.1 km · Vet Clinic</td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap"><span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">DELIVERED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Rounded Role Workspaces -->
+      <section id="workspaces" class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Role workspaces</h2>
+          <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">COGNITO RBAC GROUPS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="../strayshield-donate/StrayShieldDonate.html" class="group p-6 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col justify-between gap-4 transition-colors">
+            <div>
+              
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1.5">Citizen &amp; Donor</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Submit rescue tickets or run multi-shelter supply splits.</p>
+            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg text-light-primary dark:text-dark-primary">Open Donate →</span>
+          </a>
+          <a href="../strayshield-responder/StrayShieldResponder.html" class="group p-6 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col justify-between gap-4 transition-colors">
+            <div>
+              
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1.5">Field Volunteer</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Claim rescue tickets and delivery bundles with 30m leases.</p>
+            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg text-light-primary dark:text-dark-primary">Open Console →</span>
+          </a>
+          <a href="../strayshield-responder/StrayShieldResponder.html" class="group p-6 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col justify-between gap-4 transition-colors">
+            <div>
+              
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1.5">Verified Vet</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Filter active medical emergencies by radius with vet credentials.</p>
+            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg text-light-primary dark:text-dark-primary">Triage Cases →</span>
+          </a>
+          <a href="../strayshield-shelter/StrayShieldShelter.html" class="group p-6 rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex flex-col justify-between gap-4 transition-colors">
+            <div>
+              
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-1.5">Shelter Coordinator</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-2">Manage winter stock ledgers and escalate critical deficits.</p>
+            </div>
+            <span class="self-start px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg text-light-primary dark:text-dark-primary">Manage Stock →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="max-w-[1280px] w-full mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">STRAYSHIELD · SCULPTED ORGANIC EDITION</span>
+      <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">[T] Theme · [R] Report · [D] Donate</span>
+    </footer>
+  </div>
+
+  <div id="action-toast" role="status" class="fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface border border-light-outline dark:border-dark-outline shadow-[0_2px_6px_0_rgba(30,26,23,0.2)]" hidden>
+    <span id="toast-message" class="font-mono text-label-sm">Route /donate · Weighted Allocation Engine ready.</span>
+  </div>
+
+  <script>
+    (function () {
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        if (isDark) { htmlEl.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { htmlEl.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+        try { localStorage.setItem('strayshield-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('strayshield-theme') === 'dark') applyTheme(true); } catch (e) {}
+
+      var toastEl = document.getElementById('action-toast');
+      var toastMsg = document.getElementById('toast-message');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2800);
+      }
+
+      document.querySelectorAll('.filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var f = tab.getAttribute('data-filter');
+          document.querySelectorAll('.filter-tab').forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-surface-container-lowest', active);
+            t.classList.toggle('dark:bg-dark-surface-container-high', active);
+            t.classList.toggle('text-light-on-surface', active);
+            t.classList.toggle('dark:text-dark-on-surface', active);
+            t.classList.toggle('bg-transparent', !active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          document.querySelectorAll('#ledger-tbody tr').forEach(function (row) {
+            var types = row.getAttribute('data-row-type') || '';
+            row.hidden = (f !== 'all' && types.indexOf(f) === -1);
+          });
+        });
+      });
+
+      document.querySelectorAll('.row-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-ticket') + ' · Atomic lease preview (30m TTL).');
+        });
+      });
+      document.getElementById('report-cta-btn').addEventListener('click', function () { showToast('Route /report · S3 presigned upload ready.'); });
+      document.getElementById('pledge-cta-btn').addEventListener('click', function () { showToast('Route /donate · Weighted Allocation Engine ready.'); });
+      document.getElementById('scroll-ledger-btn').addEventListener('click', function () { document.getElementById('dispatch-ledger').scrollIntoView({ behavior: 'smooth' }); });
+
+      // 3D Stage with Dual Animal Model (Hearth Paw <-> Winter Stag)
+      var container = document.getElementById('three-stage-sculpted');
+      var readout = document.getElementById('orbit-readout');
+      var modeLabel = document.getElementById('mode-indicator-label');
+      var spinLabel = document.getElementById('toggle-spin-btn');
+
+      var currentMode = 'pulse';
+      var currentModel = 'paw';
+      var isSpinning = true;
+      var targetRotY = 0.42, targetRotX = 0.24, currentRotY = 0.42, currentRotX = 0.24;
+      var targetZoom = 5.4, currentZoom = 5.4;
+      var scene, camera, renderer, rootGroup, pawGroup, stagGroup, ringMesh, particlesMesh;
+      var warmMat, stoneMat, ringMat;
+
+      function update3DColors() {
+        if (!stoneMat || !ringMat) return;
+        var isDark = htmlEl.classList.contains('dark');
+        stoneMat.color.setHex(isDark ? 0xEFEAE2 : 0xD6CEC4);
+        ringMat.color.setHex(isDark ? 0x7E746B : 0x8C8178);
+      }
+
+      themeBtn.addEventListener('click', function () {
+        applyTheme(!htmlEl.classList.contains('dark'));
+        update3DColors();
+      });
+
+      if (typeof THREE !== 'undefined' && container) {
+        try {
+          scene = new THREE.Scene();
+          var w = container.clientWidth || 520;
+          var h = container.clientHeight || 380;
+          camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+          camera.position.set(0, 0, currentZoom);
+          camera.lookAt(0, 0, 0);
+
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h);
+          container.innerHTML = '';
+          container.appendChild(renderer.domElement);
+
+          scene.add(new THREE.AmbientLight(0xFAF7F3, 0.78));
+          var key = new THREE.DirectionalLight(0xFFE6D5, 1.15);
+          key.position.set(4, 5, 6);
+          scene.add(key);
+          var rim = new THREE.DirectionalLight(0xC45127, 0.65);
+          rim.position.set(-4, -2, 3);
+          scene.add(rim);
+
+          rootGroup = new THREE.Group();
+          scene.add(rootGroup);
+
+          warmMat = new THREE.MeshStandardMaterial({ color: 0xC45127, roughness: 0.36, metalness: 0.18, emissive: 0x390C00, emissiveIntensity: 0.25 });
+          stoneMat = new THREE.MeshStandardMaterial({ color: htmlEl.classList.contains('dark') ? 0xEFEAE2 : 0xD6CEC4, roughness: 0.44, metalness: 0.08 });
+          ringMat = new THREE.MeshStandardMaterial({ color: htmlEl.classList.contains('dark') ? 0x7E746B : 0x8C8178, roughness: 0.45, metalness: 0.45 });
+
+          // 1. Hearth Paw Group (centered inside ring)
+          pawGroup = new THREE.Group();
+          pawGroup.position.set(0, -0.1, 0);
+          var padShape = new THREE.Shape();
+          padShape.moveTo(0, -0.78);
+          padShape.bezierCurveTo(0.85, -0.82, 1.05, -0.15, 0.72, 0.35);
+          padShape.bezierCurveTo(0.45, 0.74, -0.45, 0.74, -0.72, 0.35);
+          padShape.bezierCurveTo(-1.05, -0.15, -0.85, -0.82, 0, -0.78);
+          var padGeo = new THREE.ExtrudeGeometry(padShape, { depth: 0.34, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.12, bevelThickness: 0.12 });
+          padGeo.center();
+          var mainPad = new THREE.Mesh(padGeo, warmMat);
+          mainPad.position.set(0, -0.25, 0);
+          pawGroup.add(mainPad);
+          [
+            { x: -1.02, y: 0.52, rx: 0.26, ry: 0.34, rz: 0.32 },
+            { x: -0.38, y: 0.98, rx: 0.28, ry: 0.37, rz: 0.10 },
+            { x: 0.38, y: 0.98, rx: 0.28, ry: 0.37, rz: -0.10 },
+            { x: 1.02, y: 0.52, rx: 0.26, ry: 0.34, rz: -0.32 }
+          ].forEach(function (t) {
+            var geo = new THREE.SphereGeometry(1, 28, 20);
+            geo.scale(t.rx, t.ry, 0.24);
+            var toe = new THREE.Mesh(geo, warmMat);
+            toe.position.set(t.x, t.y, 0.04);
+            toe.rotation.z = t.rz;
+            pawGroup.add(toe);
+          });
+          rootGroup.add(pawGroup);
+
+          // 2. Sculpted Winter Stag Bust & Sweeping Antlers (centered inside ring)
+          stagGroup = new THREE.Group();
+          stagGroup.position.set(0, -0.15, 0);
+          stagGroup.visible = false;
+
+          // Sculpted chest & tapered neck
+          var chestGeo = new THREE.SphereGeometry(0.46, 28, 22);
+          chestGeo.scale(1.12, 0.72, 0.95);
+          var chestMesh = new THREE.Mesh(chestGeo, warmMat);
+          chestMesh.position.set(0, -0.78, -0.12);
+          stagGroup.add(chestMesh);
+
+          var neckPts = [
+            new THREE.Vector2(0.01, 0.0),
+            new THREE.Vector2(0.40, 0.06),
+            new THREE.Vector2(0.32, 0.32),
+            new THREE.Vector2(0.25, 0.58),
+            new THREE.Vector2(0.22, 0.78),
+            new THREE.Vector2(0.01, 0.80)
+          ];
+          var neckGeo = new THREE.LatheGeometry(neckPts, 28);
+          var neckMesh = new THREE.Mesh(neckGeo, warmMat);
+          neckMesh.position.set(0, -0.78, -0.14);
+          neckMesh.rotation.x = 0.22;
+          stagGroup.add(neckMesh);
+
+          // Cranium & brow ridge
+          var craniumGeo = new THREE.SphereGeometry(0.32, 28, 22);
+          craniumGeo.scale(0.92, 0.96, 1.18);
+          var craniumMesh = new THREE.Mesh(craniumGeo, warmMat);
+          craniumMesh.position.set(0, 0.05, 0.14);
+          stagGroup.add(craniumMesh);
+
+          var browGeo = new THREE.SphereGeometry(0.18, 20, 16);
+          browGeo.scale(1.25, 0.55, 0.90);
+          var browMesh = new THREE.Mesh(browGeo, warmMat);
+          browMesh.position.set(0, 0.18, 0.28);
+          stagGroup.add(browMesh);
+
+          // Tapered snout & rounded muzzle
+          var snoutGeo = new THREE.CylinderGeometry(0.13, 0.23, 0.54, 24);
+          var snoutMesh = new THREE.Mesh(snoutGeo, warmMat);
+          snoutMesh.rotation.x = Math.PI * 0.42;
+          snoutMesh.position.set(0, -0.05, 0.46);
+          stagGroup.add(snoutMesh);
+
+          var muzzleGeo = new THREE.SphereGeometry(0.135, 20, 16);
+          muzzleGeo.scale(1.0, 0.92, 1.08);
+          var muzzleMesh = new THREE.Mesh(muzzleGeo, warmMat);
+          muzzleMesh.position.set(0, -0.11, 0.72);
+          stagGroup.add(muzzleMesh);
+
+          var noseGeo = new THREE.SphereGeometry(0.062, 16, 12);
+          noseGeo.scale(1.12, 0.85, 0.88);
+          var noseMesh = new THREE.Mesh(noseGeo, ringMat);
+          noseMesh.position.set(0, -0.07, 0.83);
+          stagGroup.add(noseMesh);
+
+          // Eyes, ears & sweeping organic antlers
+          function addTube(points, radius, mat) {
+            var curve = new THREE.CatmullRomCurve3(points);
+            var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, radius, 10, false), mat);
+            stagGroup.add(tube);
+            var tip = new THREE.Mesh(new THREE.SphereGeometry(radius, 10, 10), mat);
+            tip.position.copy(points[points.length - 1]);
+            stagGroup.add(tip);
+          }
+
+          [-1, 1].forEach(function (side) {
+            var eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), ringMat);
+            eye.position.set(side * 0.21, 0.10, 0.36);
+            stagGroup.add(eye);
+
+            var earGeo = new THREE.SphereGeometry(0.16, 20, 16);
+            earGeo.scale(0.38, 1.18, 0.68);
+            var ear = new THREE.Mesh(earGeo, warmMat);
+            ear.position.set(side * 0.31, 0.25, 0.02);
+            ear.rotation.z = -side * 0.95;
+            ear.rotation.y = side * 0.32;
+            ear.rotation.x = -0.22;
+            stagGroup.add(ear);
+
+            // Main sweeping antler beam
+            addTube([
+              new THREE.Vector3(side * 0.14, 0.30, 0.04),
+              new THREE.Vector3(side * 0.36, 0.56, -0.06),
+              new THREE.Vector3(side * 0.68, 0.90, -0.14),
+              new THREE.Vector3(side * 0.82, 1.22, 0.02),
+              new THREE.Vector3(side * 0.64, 1.42, 0.16)
+            ], 0.042, stoneMat);
+
+            // Brow tine (forward)
+            addTube([
+              new THREE.Vector3(side * 0.28, 0.46, -0.02),
+              new THREE.Vector3(side * 0.34, 0.55, 0.24),
+              new THREE.Vector3(side * 0.26, 0.70, 0.42)
+            ], 0.025, stoneMat);
+
+            // Trez tine (mid-beam)
+            addTube([
+              new THREE.Vector3(side * 0.56, 0.76, -0.10),
+              new THREE.Vector3(side * 0.68, 0.96, 0.14),
+              new THREE.Vector3(side * 0.60, 1.16, 0.26)
+            ], 0.025, stoneMat);
+
+            // Crown fork (upper-outer)
+            addTube([
+              new THREE.Vector3(side * 0.78, 1.06, -0.06),
+              new THREE.Vector3(side * 0.96, 1.26, -0.12),
+              new THREE.Vector3(side * 0.96, 1.44, -0.02)
+            ], 0.022, stoneMat);
+          });
+          rootGroup.add(stagGroup);
+
+          // Orbital Ring
+          ringMesh = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.035, 16, 84), ringMat);
+          ringMesh.rotation.x = Math.PI * 0.08;
+          rootGroup.add(ringMesh);
+
+          // Particles
+          var pCount = 48, pGeo = new THREE.BufferGeometry(), pPos = new Float32Array(pCount * 3);
+          for (var j = 0; j < pCount; j++) {
+            pPos[j * 3] = (Math.random() - 0.5) * 4.4;
+            pPos[j * 3 + 1] = (Math.random() - 0.5) * 3.8;
+            pPos[j * 3 + 2] = (Math.random() - 0.5) * 2.5;
+          }
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          particlesMesh = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xC45127, size: 0.045, transparent: true, opacity: 0.65 }));
+          scene.add(particlesMesh);
+
+          var isDragging = false, prevX = 0, prevY = 0;
+          container.addEventListener('pointerdown', function (e) { isDragging = true; prevX = e.clientX; prevY = e.clientY; container.setPointerCapture(e.pointerId); });
+          container.addEventListener('pointermove', function (e) {
+            if (!isDragging) return;
+            targetRotY += (e.clientX - prevX) * 0.01;
+            targetRotX = Math.max(-0.9, Math.min(0.9, targetRotX + (e.clientY - prevY) * 0.01));
+            prevX = e.clientX; prevY = e.clientY;
+          });
+          container.addEventListener('pointerup', function () { isDragging = false; });
+          container.addEventListener('wheel', function (e) { e.preventDefault(); targetZoom = Math.max(3.6, Math.min(7.5, targetZoom + e.deltaY * 0.003)); }, { passive: false });
+
+          function resizeStage() {
+            var nw = container.clientWidth || 520, nh = container.clientHeight || 380;
+            if (nw > 0 && nh > 0) {
+              camera.aspect = nw / nh;
+              camera.updateProjectionMatrix();
+              renderer.setSize(nw, nh);
+            }
+          }
+          window.addEventListener('resize', resizeStage);
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(resizeStage).observe(container);
+          }
+
+          var clock = new THREE.Clock();
+          function animate() {
+            requestAnimationFrame(animate);
+            var t = clock.getElapsedTime();
+            if (isSpinning && !isDragging) targetRotY += 0.0035;
+            currentRotY += (targetRotY - currentRotY) * 0.1;
+            currentRotX += (targetRotX - currentRotX) * 0.1;
+            currentZoom += (targetZoom - currentZoom) * 0.1;
+            rootGroup.rotation.y = currentRotY;
+            rootGroup.rotation.x = currentRotX;
+            camera.position.z = currentZoom;
+            if (currentMode === 'pulse') {
+              var s = 1 + Math.sin(t * 2.2) * 0.025;
+              rootGroup.scale.set(s, s, s);
+            } else {
+              rootGroup.scale.set(1, 1, 1);
+            }
+            ringMesh.rotation.z = t * 0.18;
+            particlesMesh.rotation.y = -t * 0.06;
+            if (readout) {
+              var degY = Math.round(((currentRotY * 180 / Math.PI) % 360 + 360) % 360);
+              var degX = Math.round(currentRotX * 180 / Math.PI);
+              readout.textContent = 'θ ' + String(degY).padStart(3, '0') + '° · φ ' + String(degX).padStart(3, '0') + '°';
+            }
+            renderer.render(scene, camera);
+          }
+          animate();
+        } catch (err) {}
+      }
+
+      document.querySelectorAll('.model-switch-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          currentModel = b.getAttribute('data-model');
+          document.querySelectorAll('.model-switch-btn').forEach(function (btn) {
+            var active = btn === b;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('bg-light-primary', active);
+            btn.classList.toggle('dark:bg-dark-primary', active);
+            btn.classList.toggle('text-light-on-primary', active);
+            btn.classList.toggle('dark:text-dark-on-primary', active);
+            btn.classList.toggle('bg-transparent', !active);
+            btn.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          if (pawGroup && stagGroup) {
+            pawGroup.visible = (currentModel === 'paw');
+            stagGroup.visible = (currentModel === 'stag');
+          }
+        });
+      });
+
+      function togglePulseMode() {
+        currentMode = (currentMode === 'pulse') ? 'static' : 'pulse';
+        var active = (currentMode === 'pulse');
+        document.querySelectorAll('.mode-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-surface-container-lowest', active);
+          b.classList.toggle('border-light-primary', active);
+          b.classList.toggle('text-light-on-surface', active);
+          b.classList.toggle('bg-transparent', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        if (modeLabel) {
+          modeLabel.textContent = active ? 'RELIEF PULSE' : 'STATIC RELIEF';
+        }
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(function (b) {
+        b.addEventListener('click', togglePulseMode);
+      });
+      document.getElementById('toggle-spin-btn').addEventListener('click', function () {
+        isSpinning = !isSpinning;
+        spinLabel.textContent = isSpinning ? 'Pause' : 'Rotate';
+      });
+      document.getElementById('reset-camera-btn').addEventListener('click', function () {
+        targetRotY = 0.42; targetRotX = 0.24; targetZoom = 5.4;
+      });
+      document.addEventListener('keydown', function (e) {
+        var k = e.key.toLowerCase();
+        if (k === 't') { applyTheme(!htmlEl.classList.contains('dark')); update3DColors(); }
+      });
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileMenuBtn && mobileNavDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileNavDrawer.hasAttribute('hidden');
+          if (isHidden) mobileNavDrawer.removeAttribute('hidden');
+          else mobileNavDrawer.setAttribute('hidden', '');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

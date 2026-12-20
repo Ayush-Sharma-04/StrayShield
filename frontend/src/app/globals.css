@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+canvas {
+  display: block;
+  outline: none;
+}
+
+/* Leaflet map container overrides for StrayShield Hearth theme */
+.leaflet-container {
+  font-family: "Instrument Sans", sans-serif;
+  background: #1F1B18;
+}
+
